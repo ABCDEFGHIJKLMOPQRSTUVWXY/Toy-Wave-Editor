@@ -1,0 +1,316 @@
+{
+    "code": 200,
+    "message": "Success",
+    "data": {
+        "id": 164,
+        "waveType": "1",
+        "dataType": "swing",
+        "deviceModel": "default",
+        "userId": 117,
+        "waveform1": "羽毛轻扫",
+        "waveform2": "深海呼吸",
+        "waveform3": "午后清风",
+        "waveform4": "溪流潺潺",
+        "waveform5": "深海潜流",
+        "waveform6": "耳鬓斯磨",
+        "waveform7": "钟摆催眠",
+        "waveform8": "琴弦共鸣",
+        "waveform9": "惊涛骇浪",
+        "optionalWaveformsData": [
+            {
+                "waveformName": "羽毛轻扫",
+                "sliderValue": [
+                    {
+                        "value1": 0,
+                        "value2": 26,
+                        "value3": 26,
+                        "value4": 28,
+                        "value5": 30,
+                        "value6": 32,
+                        "value7": 34,
+                        "value8": 36
+                    },
+                    {
+                        "value1": 38,
+                        "value2": 40,
+                        "value3": 38,
+                        "value4": 36,
+                        "value5": 34,
+                        "value6": 32,
+                        "value7": 30,
+                        "value8": 28
+                    },
+                    {
+                        "value1": 26,
+                        "value2": 26,
+                        "value3": 28,
+                        "value4": 30,
+                        "value5": 32,
+                        "value6": 30,
+                        "value7": 28,
+                        "value8": 26
+                    },
+                    {
+                        "value1": 26,
+                        "value2": 26,
+                        "value3": 0,
+                        "value4": 0,
+                        "value5": 0,
+                        "value6": 0,
+                        "value7": 0,
+                        "value8": 0
+                    }
+                ]
+            },
+            {
+                "waveformName": "深海呼吸",
+                "sliderValue": [
+                    {
+                        "value1": 0,
+                        "value2": 26,
+                        "value3": 28,
+                        "value4": 30,
+                        "value5": 32,
+                        "value6": 34,
+                        "value7": 36,
+                        "value8": 38
+                    },
+                    {
+                        "value1": 40,
+                        "value2": 42,
+                        "value3": 44,
+                        "value4": 46,
+                        "value5": 46,
+                        "value6": 44,
+                        "value7": 42,
+                        "value8": 40
+                    },
+                    {
+                        "value1": 38,
+                        "value2": 36,
+                        "value3": 34,
+                        "value4": 32,
+                        "value5": 30,
+                        "value6": 28,
+                        "value7": 26,
+                        "value8": 26
+                    }
+                ]
+            },
+            {
+                "waveformName": "午后清风",
+                "sliderValue": [
+                    {
+                        "value1": 0,
+                        "value2": 26,
+                        "value3": 29,
+                        "value4": 28,
+                        "value5": 31,
+                        "value6": 30,
+                        "value7": 33,
+                        "value8": 32
+                    },
+                    {
+                        "value1": 35,
+                        "value2": 34,
+                        "value3": 37,
+                        "value4": 36,
+                        "value5": 34,
+                        "value6": 32,
+                        "value7": 33,
+                        "value8": 30
+                    },
+                    {
+                        "value1": 31,
+                        "value2": 28,
+                        "value3": 29,
+                        "value4": 26,
+                        "value5": 26,
+                        "value6": 0,
+                        "value7": 0,
+                        "value8": 0
+                    }
+                ]
+            },
+            {
+                "waveformName": "",
+                "sliderValue": [
+
+                ]
+            },
+            {
+                "waveformName": "溪流潺潺",
+                "sliderValue": [
+                    {
+                        "value1": 0,
+                        "value2": 26,
+                        "value3": 28,
+                        "value4": 30,
+                        "value5": 32,
+                        "value6": 34,
+                        "value7": 36,
+                        "value8": 38
+                    },
+                    {
+                        "value1": 36,
+                        "value2": 38,
+                        "value3": 40,
+                        "value4": 38,
+                        "value5": 36,
+                        "value6": 34,
+                        "value7": 32,
+                        "value8": 30
+                    },
+                    {
+                        "value1": 28,
+                        "value2": 26,
+                        "value3": 26,
+                        "value4": 26,
+                        "value5": 0,
+                        "value6": 0,
+                        "value7": 0,
+                        "value8": 0
+                    }
+                ]
+            },
+            {
+                "waveformName": "深海潜流",
+                "sliderValue": [
+                    {
+                        "value1": 0,
+                        "value2": 26,
+                        "value3": 28,
+                        "value4": 30,
+                        "value5": 32,
+                        "value6": 34,
+                        "value7": 36,
+                        "value8": 38
+                    },
+                    {
+                        "value1": 40,
+                        "value2": 42,
+                        "value3": 40,
+                        "value4": 38,
+                        "value5": 36,
+                        "value6": 34,
+                        "value7": 32,
+                        "value8": 30
+                    }
+                ]
+            },
+            {
+                "waveformName": "耳鬓斯磨",
+                "sliderValue": [
+                    {
+                        "value1": 0,
+                        "value2": 26,
+                        "value3": 28,
+                        "value4": 30,
+                        "value5": 34,
+                        "value6": 38,
+                        "value7": 40,
+                        "value8": 42
+                    },
+                    {
+                        "value1": 42,
+                        "value2": 40,
+                        "value3": 38,
+                        "value4": 34,
+                        "value5": 30,
+                        "value6": 28,
+                        "value7": 26,
+                        "value8": 26
+                    }
+                ]
+            },
+            {
+                "waveformName": "",
+                "sliderValue": [
+
+                ]
+            },
+            {
+                "waveformName": "钟摆催眠",
+                "sliderValue": [
+                    {
+                        "value1": 0,
+                        "value2": 26,
+                        "value3": 30,
+                        "value4": 34,
+                        "value5": 38,
+                        "value6": 40,
+                        "value7": 42,
+                        "value8": 40
+                    },
+                    {
+                        "value1": 38,
+                        "value2": 34,
+                        "value3": 30,
+                        "value4": 26,
+                        "value5": 26,
+                        "value6": 26,
+                        "value7": 26,
+                        "value8": 0
+                    }
+                ]
+            },
+            {
+                "waveformName": "琴弦共鸣",
+                "sliderValue": [
+                    {
+                        "value1": 0,
+                        "value2": 26,
+                        "value3": 32,
+                        "value4": 38,
+                        "value5": 42,
+                        "value6": 40,
+                        "value7": 36,
+                        "value8": 30
+                    },
+                    {
+                        "value1": 28,
+                        "value2": 30,
+                        "value3": 36,
+                        "value4": 40,
+                        "value5": 38,
+                        "value6": 32,
+                        "value7": 0,
+                        "value8": 0
+                    }
+                ]
+            },
+            {
+                "waveformName": "惊涛骇浪",
+                "sliderValue": [
+                    {
+                        "value1": 0,
+                        "value2": 26,
+                        "value3": 30,
+                        "value4": 40,
+                        "value5": 50,
+                        "value6": 46,
+                        "value7": 36,
+                        "value8": 30
+                    },
+                    {
+                        "value1": 40,
+                        "value2": 55,
+                        "value3": 46,
+                        "value4": 36,
+                        "value5": 26,
+                        "value6": 0,
+                        "value7": 0,
+                        "value8": 0
+                    }
+                ]
+            },
+            {
+                "waveformName": "",
+                "sliderValue": [
+
+                ]
+            }
+        ]
+    },
+    "timestamp": 1774785300579
+}

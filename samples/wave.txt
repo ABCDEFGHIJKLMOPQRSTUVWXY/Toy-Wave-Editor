@@ -1,0 +1,245 @@
+下述为摇摆的12个波形：
+
+[
+  {
+    "name": "羽毛轻扫",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 5000,
+      "Signal": [26,26,28,30,32,34,36,38,40,38,36,34,32,30,28,26,26,28,30,32,30,28,26,26,26]
+    }
+  },
+  {
+    "name": "深海呼吸",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 4600,
+      "Signal": [26,28,30,32,34,36,38,40,42,44,46,46,44,42,40,38,36,34,32,30,28,26,26]
+    }
+  },
+  {
+    "name": "午后清风",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 4000,
+      "Signal": [26,29,28,31,30,33,32,35,34,37,36,34,32,33,30,31,28,29,26,26]
+    }
+  },
+  {
+    "name": "晨露微光",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 4800,
+      "Signal": [26,26,28,28,30,30,32,34,36,38,40,42,42,40,38,36,34,32,30,30,28,28,26,26]
+    }
+  },
+  {
+    "name": "溪流潺潺",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 3800,
+      "Signal": [26,28,30,32,34,36,38,36,38,40,38,36,34,32,30,28,26,26,26]
+    }
+  },
+  {
+    "name": "丝绸摩挲",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 3600,
+      "Signal": [26,28,30,32,34,36,38,40,40,38,36,34,32,30,28,26,26,26]
+    }
+  },
+  {
+    "name": "深海潜流",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 3200,
+      "Signal": [26,28,30,32,34,36,38,40,42,40,38,36,34,32,30,28]
+    }
+  },
+  {
+    "name": "耳鬓斯磨",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 3000,
+      "Signal": [26,28,30,34,38,40,42,42,40,38,34,30,28,26,26]
+    }
+  },
+  {
+    "name": "钟摆催眠",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 2800,
+      "Signal": [26,30,34,38,40,42,40,38,34,30,26,26,26,26]
+    }
+  },
+  {
+    "name": "琴弦共鸣",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 2600,
+      "Signal": [26,32,38,42,40,36,30,28,30,36,40,38,32]
+    }
+  },
+  {
+    "name": "惊涛骇浪",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 2400,
+      "Signal": [26,30,40,50,46,36,30,40,55,46,36,26]
+    }
+  },
+  {
+    "name": "陨石坠落",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 2000,
+      "Signal": [26,30,34,40,46,52,46,34,26,26]
+    }
+  },
+下述为震动的十二个波形：
+  {
+    "name": "星夜呢喃",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 5000,
+      "Signal": [28,28,28,30,30,32,32,32,30,30,28,28,28,28,30,30,32,32,32,30,30,28,28,28,28]
+    }
+  },
+  {
+    "name": "绵绵细雨",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 4800,
+      "Signal": [26,34,26,38,28,36,26,40,30,34,26,38,28,36,26,40,30,34,26,38,28,36,26,34]
+    }
+  },
+  {
+    "name": "潮汐呼吸",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 4600,
+      "Signal": [26,28,30,32,34,36,38,40,42,44,46,46,44,42,40,38,36,34,32,30,28,26,26]
+    }
+  },
+  {
+    "name": "麦浪起伏",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 4000,
+      "Signal": [26,30,34,38,34,30,26,30,34,38,34,30,26,30,34,38,34,30,26,26]
+    }
+  },
+  {
+    "name": "心跳同频",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 3400,
+      "Signal": [26,50,26,26,44,26,26,26,50,26,26,44,26,26,26,26,26]
+    }
+  },
+  {
+    "name": "指尖魔法",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 3200,
+      "Signal": [26,26,58,26,26,58,26,26,58,26,26,58,26,26,58,26]
+    }
+  },
+  {
+    "name": "极光爆发",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 3000,
+      "Signal": [26,30,34,38,42,46,52,58,64,70,64,58,52,46,38]
+    }
+  },
+  {
+    "name": "荒原疾驰",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 2800,
+      "Signal": [26,46,42,50,44,52,46,50,44,52,46,50,44,26]
+    }
+  },
+  {
+    "name": "骤雨拍打",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 2600,
+      "Signal": [26,70,26,58,26,78,26,50,26,74,26,54,26]
+    }
+  },
+  {
+    "name": "暗潮低鸣",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 2400,
+      "Signal": [26,30,34,38,40,42,42,40,38,34,30,26]
+    }
+  },
+  {
+    "name": "萤火微光",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 3800,
+      "Signal": [26,26,26,52,26,26,46,26,26,58,26,26,42,26,26,52,26,26,26]
+    }
+  },
+  {
+    "name": "蜻蜓点水",
+    "data": {
+      "IntervalMs": 200,
+      "SignalDurationMs": 400,
+      "SignalDelayMs": 0,
+      "SignalCycleMs": 2200,
+      "Signal": [26,78,26,26,26,72,26,26,26,82,26]
+    }
+  }
+]
