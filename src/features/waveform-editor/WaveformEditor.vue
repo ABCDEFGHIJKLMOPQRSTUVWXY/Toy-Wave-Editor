@@ -86,7 +86,7 @@ const fmt = computed(() => {
   <div class="editor">
     <header class="editor-head">
       <div class="slot-name">
-        <span class="badge">槽位 {{ store.selectedIndex.value + 1 }}</span>
+        <span class="badge">UNIT {{ String(store.selectedIndex.value + 1).padStart(2, '0') }}</span>
         <strong>{{ name || '（空槽·未命名）' }}</strong>
         <span v-if="slot" class="meta">{{ rows }} 页 · {{ totalSecs }} 秒</span>
         <span v-else class="meta">未加载</span>
@@ -95,10 +95,10 @@ const fmt = computed(() => {
       <div class="actions">
         <button type="button" :disabled="!store.canUndo.value" @click="store.undo()">撤销</button>
         <button type="button" :disabled="!store.canRedo.value" @click="store.redo()">重做</button>
-        <button type="button" @click="addPage">＋ 新增页（{{ rows }}/4）</button>
+        <button type="button" @click="addPage">＋ 新增页 <small>{{ rows }}/4</small></button>
         <button type="button" :disabled="rows === 0" @click="removePage">－ 删末页</button>
         <button type="button" class="primary" @click="togglePlay">
-          {{ playing ? '⏸ 暂停' : '▶ 预览' }}
+          {{ playing ? 'Ⅱ 暂停' : '▶ 预览' }}
         </button>
       </div>
     </header>
@@ -114,7 +114,7 @@ const fmt = computed(() => {
 .editor {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   height: 100%;
 }
 .editor-head {
@@ -122,27 +122,32 @@ const fmt = computed(() => {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border);
 }
 .slot-name {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 .badge {
-  background: var(--color-accent-weak);
-  color: var(--color-accent);
-  padding: 1px 8px;
-  border-radius: 10px;
-  font-size: 12px;
+  background: var(--color-accent);
+  color: #172127;
+  padding: 4px 7px;
+  border-radius: 2px;
+  font: 700 10px/1 ui-monospace, monospace;
+  letter-spacing: .7px;
 }
+.slot-name strong { font-size: 15px; letter-spacing: .02em; }
+.actions button small { color: var(--color-muted); font: 10px ui-monospace, monospace; }
 .meta,
 .playtime {
   color: var(--color-muted);
   font-size: 12px;
 }
 .playtime {
-  color: #7c3aed;
+  color: var(--color-accent-strong);
   font-weight: 600;
 }
 .actions {
@@ -153,11 +158,14 @@ const fmt = computed(() => {
 .actions button,
 .canvas-toolbar button {
   border: 1px solid var(--color-border);
-  background: #fff;
+  background: rgba(20,36,44,.8);
+  color: #c4d2d6;
   padding: 4px 10px;
-  border-radius: 5px;
-  font-size: 13px;
+  border-radius: 2px;
+  font-size: 12px;
+  transition: .16s ease;
 }
+.actions button:hover:not(:disabled), .canvas-toolbar button:hover { border-color: var(--color-cyan); color: var(--color-cyan); background: var(--color-cyan-weak); transform: translateY(-1px); }
 .actions button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -165,7 +173,8 @@ const fmt = computed(() => {
 .actions .primary {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #fff;
+  color: #172127;
+  font-weight: 700;
 }
 .canvas-area {
   overflow-x: auto;
@@ -175,5 +184,8 @@ const fmt = computed(() => {
   color: var(--color-danger);
   margin: 0;
   font-size: 13px;
+  padding: 8px;
+  border: 1px solid rgba(239,108,108,.3);
+  background: rgba(239,108,108,.08);
 }
 </style>

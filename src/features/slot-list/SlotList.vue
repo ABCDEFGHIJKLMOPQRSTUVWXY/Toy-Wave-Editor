@@ -56,15 +56,18 @@ function doClear(i: number): void {
 
 <template>
   <div class="slot-list">
-    <h3 class="panel-title">波形槽位（12）</h3>
+    <h3 class="panel-title"><span>SLOT MATRIX</span><b>12 UNIT</b></h3>
     <div
       v-for="item in list"
       :key="item.index"
       class="slot-card"
       :class="{ active: store.selectedIndex.value === item.index }"
+      role="button"
+      tabindex="0"
       @click="store.select(item.index)"
+      @keyup.enter="store.select(item.index)"
     >
-      <span class="slot-idx">{{ item.index + 1 }}</span>
+      <span class="slot-idx">{{ String(item.index + 1).padStart(2, '0') }}</span>
       <div class="slot-main">
         <template v-if="editingIdx === item.index">
           <input
@@ -103,48 +106,52 @@ function doClear(i: number): void {
 
 <style scoped>
 .panel-title {
-  margin: 0 0 8px;
-  font-size: 13px;
-  color: var(--color-muted);
-  font-weight: 600;
-}
-.slot-list {
+  margin: 0 0 10px;
+  padding: 0 2px 9px;
+  border-bottom: 1px solid var(--color-border);
+  font: 600 10px/1 ui-monospace, monospace;
+  letter-spacing: 1.4px;
+  color: var(--color-cyan);
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  justify-content: space-between;
 }
+.panel-title b { color: var(--color-muted); font-weight: 500; }
+.panel-title span::before { content: '▰'; color: var(--color-accent); margin-right: 7px; }
+.slot-list { display: flex; flex-direction: column; gap: 5px; }
 .slot-card {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 8px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  display: flex; align-items: center; gap: 8px; padding: 8px;
+  border: 1px solid transparent;
+  border-bottom-color: var(--color-border);
+  background: rgba(8, 18, 23, .22);
   cursor: pointer;
+  position: relative;
+  transition: border-color .16s ease, background .16s ease, transform .16s ease;
 }
 .slot-card:hover {
-  border-color: var(--color-accent);
+  border-color: var(--color-border-strong);
+  background: rgba(114, 211, 212, .06);
+  transform: translateX(2px);
 }
 .slot-card.active {
-  background: var(--color-accent-weak);
-  border-color: var(--color-accent);
+  background: linear-gradient(90deg, var(--color-accent-weak), rgba(240,160,75,.025));
+  border-color: rgba(240,160,75,.45);
+  border-left: 2px solid var(--color-accent);
+}
+.slot-card.active::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  border-top: 1px solid var(--color-accent);
+  border-right: 1px solid var(--color-accent);
 }
 .slot-idx {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #e5e7eb;
-  color: #374151;
-  font-size: 11px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
+  flex: none; width: 24px; color: #5e747e; font: 600 11px/1 ui-monospace, monospace; letter-spacing: -.04em;
 }
 .slot-card.active .slot-idx {
-  background: var(--color-accent);
-  color: #fff;
+  color: var(--color-accent-strong);
 }
 .slot-main {
   flex: 1;
@@ -154,7 +161,7 @@ function doClear(i: number): void {
   gap: 2px;
 }
 .slot-name {
-  font-size: 13px;
+  font-size: 12px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -164,13 +171,15 @@ function doClear(i: number): void {
   font-style: italic;
 }
 .slot-summary {
-  font-size: 11px;
+  font: 10px/1.3 ui-monospace, monospace;
   color: var(--color-muted);
 }
 .name-input {
   width: 100%;
+  color: var(--color-text);
+  background: var(--color-panel-deep);
   border: 1px solid var(--color-accent);
-  border-radius: 4px;
+  border-radius: 2px;
   padding: 2px 4px;
   font-size: 13px;
 }
@@ -186,11 +195,16 @@ function doClear(i: number): void {
 }
 .slot-ops button {
   border: 1px solid var(--color-border);
-  background: #fff;
-  border-radius: 4px;
-  font-size: 11px;
+  background: #13232b;
+  border-radius: 2px;
+  font-size: 10px;
   padding: 1px 6px;
-  color: #4b5563;
+  color: #80959e;
+  transition: .16s ease;
+}
+.slot-ops button:hover:not(:disabled) {
+  color: var(--color-cyan);
+  border-color: var(--color-cyan);
 }
 .slot-ops button:disabled {
   opacity: 0.4;

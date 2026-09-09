@@ -12,8 +12,7 @@ import {
   totalSeconds,
 } from '../../domain/waveform'
 import { stepLegalValue } from '../../domain/quantize'
-import { slotSignalCurve } from '../../domain/interpolation'
-import type { StrengthMode } from '../../domain/interpolation'
+import { STRENGTH_OPTIONS, slotLevelCurves } from '../../domain/interpolation'
 
 // 几何参数（viewBox 用户坐标）
 const PAD_L = 46
@@ -84,19 +83,22 @@ const controlPolyline = computed(() =>
   points.value.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '),
 )
 
-// 200ms 信号曲线（含强度档），只读叠加
-const signalCurve = computed<{ d: string; has: boolean }>(() => {
-  const s = slot.value
-  if (!s || s.rows.length === 0) return { d: '', has: false }
-  const sig = slotSignalCurve(s, store.strengthMode.value)
-  const step = 1 / 5 // 每 200ms
+// 强度变换叠加曲线（只读）：v2 弱/中=向 15 收缩、强=原值基准 三条 200ms 对比路径
+const step200 = 1 / 5 // 每 200ms
+function curvePath(values: number[]): string {
   let d = ''
-  sig.forEach((v, k) => {
-    const x = PAD_L + k * step * SEC_W
+  values.forEach((v, k) => {
+    const x = PAD_L + k * step200 * SEC_W
     const y = yOfValue(v)
     d += (k === 0 ? 'M' : 'L') + `${x.toFixed(1)},${y.toFixed(1)}`
   })
-  return { d, has: true }
+  return d
+}
+const levelCurves = computed<{ weak: string; medium: string; strong: string } | null>(() => {
+  const s = slot.value
+  if (!s || s.rows.length === 0) return null
+  const c = slotLevelCurves(s)
+  return { weak: curvePath(c.weak), medium: curvePath(c.medium), strong: curvePath(c.strong) }
 })
 
 const selPoint = computed<Pt | null>(() =>
@@ -272,15 +274,20 @@ function stepSel(dir: number): void {
   inputText.value = String(store.selectedSlot.value?.rows[selPage.value]?.[selCol.value] ?? 0)
 }
 
-const strengthLabel = computed(
-  () => store.strengthMode.value === 'high' ? '高' : store.strengthMode.value === 'medium' ? '中' : store.strengthMode.value === 'low' ? '低' : '停',
-)
-
 function yLabel(v: number): string {
   return String(v)
 }
-function strengthClass(m: StrengthMode): string {
-  return m === 'off' ? 'tag-off' : m === 'low' ? 'tag-low' : m === 'medium' ? 'tag-medium' : 'tag-high'
+function strengthHint(m: string): string {
+  switch (m) {
+    case 'off':
+      return '关：关闭强度叠加，仅显示原始波形'
+    case 'weak':
+      return '弱：15 + 0.53(x−15)（向 15 收缩）'
+    case 'medium':
+      return '中：15 + 0.76(x−15)（向 15 收缩）'
+    default:
+      return '强：x（原值透传，基准）'
+  }
 }
 </script>
 
@@ -291,8 +298,19 @@ function strengthClass(m: StrengthMode): string {
         选中：第 {{ selPage + 1 }} 页 · 第 {{ selCol + 1 }} 秒
         （值 {{ selPoint ? selPoint.value : '—' }}）
       </span>
-      <span class="strength-chip" :class="strengthClass(store.strengthMode.value)">
-        强度 {{ strengthLabel }}
+      <span class="legend" role="group" aria-label="强度预览档">
+        <span
+          v-for="o in STRENGTH_OPTIONS"
+          :key="o.value"
+          class="legend-chip"
+          :class="['tag-' + o.value, { on: store.strengthMode.value === o.value }]"
+          :title="strengthHint(o.value)"
+          @click="store.strengthMode.value = o.value"
+        >
+          {{ o.label }}
+        </span>
+        <span v-if="store.strengthMode.value !== 'off'" class="legend-note">三曲线叠加（当前档高亮）</span>
+        <span v-else class="legend-note">仅显示原始波形</span>
       </span>
       <div class="point-input">
         <button type="button" @click="stepSel(-1)" title="下">−</button>
@@ -352,8 +370,26 @@ function strengthClass(m: StrengthMode): string {
         />
       </g>
 
-      <!-- 200ms 设备侧信号曲线（只读，含强度档） -->
-      <path v-if="signalCurve.has" class="signal-curve" :d="signalCurve.d" />
+      <!-- 强度变换叠加曲线（只读）：off 仅弱=原始；弱/中/强 三条对比叠加，当前档高亮 -->
+      <g v-if="levelCurves">
+        <path
+          v-if="store.strengthMode.value !== 'off'"
+          class="signal-curve sc-strong"
+          :class="{ active: store.strengthMode.value === 'strong' }"
+          :d="levelCurves.strong"
+        />
+        <path
+          v-if="store.strengthMode.value !== 'off'"
+          class="signal-curve sc-medium"
+          :class="{ active: store.strengthMode.value === 'medium' }"
+          :d="levelCurves.medium"
+        />
+        <path
+          class="signal-curve sc-weak"
+          :class="{ active: store.strengthMode.value === 'off' || store.strengthMode.value === 'weak' }"
+          :d="levelCurves.weak"
+        />
+      </g>
 
       <!-- 页标题 -->
       <text v-for="ph in pageHeaders" :key="'p' + ph.i" class="page-label" :x="ph.x" :y="16" text-anchor="middle">
@@ -426,10 +462,14 @@ function strengthClass(m: StrengthMode): string {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  font-size: 13px;
+  font-size: 12px;
+  padding: 6px 8px;
+  background: rgba(7,16,21,.3);
+  border: 1px solid var(--color-border);
 }
 .sel-hint {
   font-weight: 500;
+  color: #c7d6d9;
 }
 .point-input {
   display: inline-flex;
@@ -441,14 +481,17 @@ function strengthClass(m: StrengthMode): string {
   height: 24px;
   line-height: 1;
   border: 1px solid var(--color-border);
-  background: #fff;
-  border-radius: 4px;
+  background: #13232b;
+  color: var(--color-cyan);
+  border-radius: 2px;
 }
 .point-input input {
   width: 64px;
+  color: var(--color-text);
+  background: var(--color-panel-deep);
   padding: 3px 6px;
   border: 1px solid var(--color-border);
-  border-radius: 4px;
+  border-radius: 2px;
   text-align: center;
 }
 .err {
@@ -461,46 +504,48 @@ function strengthClass(m: StrengthMode): string {
   color: var(--color-muted);
   padding: 32px 12px;
   text-align: center;
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 2px;
+  background: rgba(7,16,21,.25);
 }
 .wave-svg {
   display: block;
   max-width: 100%;
   outline: none;
-  background: #fff;
+  background: #0a151b;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: 2px;
+  box-shadow: inset 0 0 30px rgba(114,211,212,.025);
   touch-action: none;
   user-select: none;
 }
 .grid-h line,
 .grid-v line {
-  stroke: #eef1f5;
+  stroke: #20343d;
   stroke-width: 1;
 }
 .grid-h .sec-line,
 .grid-v .sec-line {
-  stroke: #f0f3f7;
+  stroke: #172a32;
 }
 .page-line {
-  stroke: #d7dbe2;
+  stroke: #3b5963;
 }
 .zero-line {
-  stroke: #9aa1ab;
+  stroke: #78919a;
   stroke-width: 1.4;
 }
 .min-line {
-  stroke: #dc2626;
+  stroke: var(--color-danger);
   stroke-width: 1;
   stroke-dasharray: 5 4;
 }
 .min-label {
-  fill: #dc2626;
+  fill: var(--color-danger);
   font-size: 10px;
 }
 .y-label {
-  fill: var(--color-muted);
+  fill: #75909a;
   font-size: 10px;
 }
 .x-label {
@@ -508,20 +553,38 @@ function strengthClass(m: StrengthMode): string {
   font-size: 9px;
 }
 .page-label {
-  fill: #666;
+  fill: var(--color-cyan);
   font-size: 12px;
   font-weight: 600;
 }
 .signal-curve {
   fill: none;
-  stroke: #f59e0b;
-  stroke-width: 1.1;
-  stroke-opacity: 0.75;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.sc-weak {
+  stroke: #5fd8c6;
+  stroke-opacity: 0.8;
+}
+.sc-medium {
+  stroke: var(--color-warn);
+  stroke-opacity: 0.45;
+}
+.sc-strong {
+  stroke: #ff9a6b;
+  stroke-opacity: 0.45;
+}
+.signal-curve.active {
+  stroke-opacity: 1;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 4px rgba(255,255,255,.16));
 }
 .control-line {
   fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 2;
+  stroke: var(--color-cyan);
+  stroke-width: 2.2;
+  filter: drop-shadow(0 0 3px rgba(114,211,212,.22));
 }
 .dot-hit {
   fill: transparent;
@@ -529,40 +592,62 @@ function strengthClass(m: StrengthMode): string {
 }
 .dot {
   fill: var(--color-accent);
-  stroke: #fff;
+  stroke: #12232b;
   stroke-width: 1;
 }
 .dot-zero {
-  fill: #6b7280;
+  fill: #5f7983;
 }
 .dot-selected-ring {
   fill: none;
-  stroke: #f59e0b;
+  stroke: var(--color-accent-strong);
   stroke-width: 2.5;
 }
 .play-line {
-  stroke: #7c3aed;
-  stroke-width: 1.6;
+  stroke: var(--color-accent-strong);
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 5px rgba(240,160,75,.7));
 }
-.strength-chip {
-  padding: 1px 8px;
-  border-radius: 10px;
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend-chip {
+  cursor: pointer;
+  padding: 1px 9px;
+  border-radius: 11px;
   font-size: 12px;
+  opacity: 0.5;
+  border: 1px solid transparent;
+  transition: 0.15s ease;
+  user-select: none;
 }
-.tag-high {
-  background: #e8f0fe;
-  color: #1d4ed8;
+.legend-chip:hover {
+  opacity: 0.9;
 }
-.tag-medium {
-  background: #fef3c7;
-  color: #b45309;
+.legend-chip.on {
+  opacity: 1;
+  border-color: currentColor;
 }
-.tag-low {
-  background: #ecfdf5;
-  color: #047857;
+.legend-note {
+  color: var(--color-muted);
+  font-size: 11px;
 }
 .tag-off {
-  background: #f3f4f6;
-  color: #6b7280;
+  background: rgba(132,153,163,.12);
+  color: var(--color-muted);
+}
+.tag-weak {
+  background: rgba(95,216,198,.14);
+  color: #5fd8c6;
+}
+.tag-medium {
+  background: rgba(240,188,103,.14);
+  color: var(--color-warn);
+}
+.tag-strong {
+  background: rgba(255,154,107,.14);
+  color: #ff9a6b;
 }
 </style>

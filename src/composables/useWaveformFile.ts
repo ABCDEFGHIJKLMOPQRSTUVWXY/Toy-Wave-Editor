@@ -48,7 +48,8 @@ export function useWaveformFile() {
 
   // ---- 视图状态 ----
   const selectedIndex = ref(0)
-  const strengthMode = ref<StrengthMode>('high')
+  // 强度预览档（默认「弱」= 原样透传基准，对齐参考 §6.1；切换文件/新建不重置档位，语义「有已选档位则保持」）
+  const strengthMode = ref<StrengthMode>('weak')
 
   // ---- 撤销/重做栈（仅快照 slots）----
   const undoStack: EditableSlot[][] = []

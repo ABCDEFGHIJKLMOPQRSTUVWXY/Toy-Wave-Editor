@@ -168,13 +168,13 @@ const catalog = TEMPLATE_CATALOG
 
 <template>
   <div class="filebar">
-    <span class="brand">OMAO 波形可视化编辑器</span>
+    <span class="brand"><i>O</i><strong>OMAO</strong><small>WAVEFORM // TERMINAL</small></span>
 
     <div class="group">
-      <button type="button" @click="openFileDialog">导入 JSON</button>
+      <button type="button" @click="openFileDialog">导入 <span>JSON</span></button>
       <button type="button" @click="showPaste = true">粘贴</button>
-      <button type="button" class="primary" @click="showNew = true">新建</button>
-      <button type="button" @click="doExport">导出 JSON</button>
+      <button type="button" class="primary" @click="showNew = true">＋ 新建</button>
+      <button type="button" @click="doExport">导出 <span>JSON</span></button>
       <input
         ref="fileInput"
         type="file"
@@ -201,7 +201,7 @@ const catalog = TEMPLATE_CATALOG
       <div class="modal">
         <h3>新建波形文件</h3>
         <div class="template-grid">
-          <div v-for="t in catalog" :key="t.channel + t.kind" class="template-card" @click="pickTemplate(t)">
+          <div v-for="t in catalog" :key="t.channel + t.kind" class="template-card" role="button" tabindex="0" @click="pickTemplate(t)" @keyup.enter="pickTemplate(t)">
             <div class="t-label">{{ t.label }}</div>
             <div class="t-desc">{{ t.desc }}</div>
             <div v-if="t.sourceNote" class="t-note">{{ t.sourceNote }}</div>
@@ -236,7 +236,10 @@ const catalog = TEMPLATE_CATALOG
             v-for="c in presetPick.channels"
             :key="c"
             class="template-card"
+            role="button"
+            tabindex="0"
             @click="pickPresetChannel(c)"
+            @keyup.enter="pickPresetChannel(c)"
           >
             <div class="t-label">{{ CHANNEL_LABELS[c] }}</div>
             <div class="t-desc">{{ c === 'swing' ? '入体摇摆 · 低频位移（12 波形）' : '体外震动 · 中高频脉冲（12 波形）' }}</div>
@@ -254,29 +257,49 @@ const catalog = TEMPLATE_CATALOG
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-  padding: 10px 16px;
-  background: var(--color-panel);
+  padding: 12px 16px;
+  background: rgba(10, 20, 26, 0.94);
   border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 6px 24px rgba(0,0,0,.2);
+  position: relative;
+  z-index: 2;
 }
 .brand {
-  font-weight: 700;
-}
-.group {
   display: flex;
-  gap: 6px;
+  align-items: center;
+  gap: 8px;
+  min-width: 220px;
+  letter-spacing: .08em;
 }
-button {
-  border: 1px solid var(--color-border);
-  background: #fff;
-  padding: 4px 12px;
-  border-radius: 5px;
-  font-size: 13px;
-}
-button.primary {
+.brand i {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  color: #172127;
   background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: #fff;
+  font-style: normal;
+  font-weight: 900;
+  transform: skewX(-12deg);
 }
+.brand strong { font-size: 14px; }
+.brand small { color: var(--color-muted); font: 9px/1 ui-monospace, monospace; letter-spacing: 1px; }
+.brand small::before { content: '／'; color: var(--color-accent); margin-right: 4px; }
+.group { display: flex; gap: 5px; }
+.filebar button {
+  border: 1px solid var(--color-border);
+  background: rgba(20, 36, 44, .8);
+  color: #c4d2d6;
+  padding: 6px 11px;
+  border-radius: 2px;
+  font-size: 12px;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.filebar button:hover { border-color: var(--color-cyan); color: var(--color-cyan); background: var(--color-cyan-weak); transform: translateY(-1px); }
+.group button.primary { background: var(--color-accent); border-color: var(--color-accent); color: #1b201f; font-weight: 700; }
+.group button.primary:hover { background: var(--color-accent-strong); color: #141b1d; }
+.group button span { color: var(--color-muted); font-size: 10px; }
+.group button.primary span { color: inherit; }
 .status {
   display: flex;
   align-items: center;
@@ -286,7 +309,7 @@ button.primary {
   color: var(--color-muted);
 }
 .file {
-  color: var(--color-text);
+  color: #b8c9ce;
   max-width: 220px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -297,6 +320,7 @@ button.primary {
 }
 .dot.saved {
   color: var(--color-ok);
+  animation: status-pulse 2.8s infinite;
 }
 .dot.err {
   color: var(--color-danger);
@@ -309,28 +333,30 @@ button.primary {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: rgba(59, 130, 246, 0.12);
-  border: 3px dashed var(--color-accent);
+  background: rgba(114, 211, 212, 0.12);
+  border: 2px dashed var(--color-cyan);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 20px;
-  color: var(--color-accent);
+  color: var(--color-cyan);
   font-weight: 600;
   pointer-events: none;
 }
 .modal-mask {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(3, 9, 12, 0.78);
+  backdrop-filter: blur(5px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 40;
 }
 .modal {
-  background: #fff;
-  border-radius: 10px;
+  background: #12212a;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 2px;
   padding: 18px;
   width: 560px;
   max-width: 92vw;
@@ -339,6 +365,7 @@ button.primary {
 }
 .modal h3 {
   margin: 0 0 12px;
+  color: var(--color-accent-strong);
 }
 .template-grid {
   display: grid;
@@ -350,10 +377,13 @@ button.primary {
   border-radius: var(--radius);
   padding: 10px;
   cursor: pointer;
+  background: rgba(7, 16, 21, .3);
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
 }
 .template-card:hover {
   border-color: var(--color-accent);
   background: var(--color-accent-weak);
+  transform: translateY(-2px);
 }
 .t-label {
   font-weight: 600;
@@ -361,7 +391,7 @@ button.primary {
 }
 .t-desc {
   font-size: 12px;
-  color: #374151;
+  color: #abc0c5;
 }
 .t-note {
   font-size: 11px;
@@ -376,6 +406,8 @@ textarea {
   width: 100%;
   font-family: monospace;
   font-size: 12px;
+  color: var(--color-text);
+  background: var(--color-panel-deep);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   padding: 8px;

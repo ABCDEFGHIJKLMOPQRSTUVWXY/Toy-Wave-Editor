@@ -2,11 +2,16 @@
   "name": "omao-wave-editor",
   "private": true,
   "version": "0.1.0",
+  "description": "OMAO 波形可视化编辑器",
+  "author": "OMAO",
   "type": "module",
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
+    "desktop:dev": "npm run build && electron .",
+    "desktop:build": "npm run build && electron-builder",
     "smoke": "tsx scripts/smoke.ts",
     "smoke:preset": "tsx scripts/preset-pack-smoke.ts"
   },
@@ -15,9 +20,39 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12",
     "tsx": "^4.23.13",
     "typescript": "~5.6.3",
     "vite": "^5.4.11",
     "vue-tsc": "^2.1.10"
+  },
+  "build": {
+    "appId": "com.omao.waveeditor",
+    "productName": "OMAO Wave Editor",
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.developer-tools"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ]
+    },
+    "directories": {
+      "output": "release"
+    }
   }
 }

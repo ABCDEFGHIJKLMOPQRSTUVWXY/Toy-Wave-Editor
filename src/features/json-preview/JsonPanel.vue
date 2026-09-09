@@ -51,12 +51,26 @@ function issueLabel(i: ValidationIssue): string {
 function onStrength(v: string): void {
   store.strengthMode.value = v as StrengthMode
 }
+
+/** 当前档位的公式/语义说明（v2《控制器及蓝牙需求260204》） */
+const strengthDesc = computed(() => {
+  switch (store.strengthMode.value) {
+    case 'off':
+      return '关：关闭强度叠加，画布仅显示原始波形'
+    case 'weak':
+      return '弱：15 + 0.53(x−15)（向 15 收缩）'
+    case 'medium':
+      return '中：15 + 0.76(x−15)（向 15 收缩）'
+    case 'strong':
+      return '强：x（原值透传，基准）'
+  }
+})
 </script>
 
 <template>
   <div class="json-panel">
     <section class="block">
-      <h3 class="panel-title">当前槽位</h3>
+      <h3 class="panel-title"><span>CURRENT SLOT</span><i>METRICS</i></h3>
       <dl class="kv">
         <dt>名称</dt>
         <dd>{{ metrics.name || '（空）' }}</dd>
@@ -88,7 +102,7 @@ function onStrength(v: string): void {
     </section>
 
     <section class="block">
-      <h3 class="panel-title">强度预览（只读叠加）</h3>
+      <h3 class="panel-title"><span>SIGNAL GAIN</span><i>PREVIEW</i></h3>
       <div class="strength-row">
         <select
           :value="store.strengthMode.value"
@@ -98,13 +112,16 @@ function onStrength(v: string): void {
             {{ o.label }}
           </option>
         </select>
-        <span class="note">停/低/中/高 = 0/0.33/0.66/1.0（假设，待 v2 规则替换）</span>
+        <span class="note strength-desc">{{ strengthDesc }}</span>
       </div>
+      <p class="strength-foot">
+        变换作用于每个 200ms 采样点并统一 clamp(0–100)；开启（弱/中/强）时画布同时叠加三条对比曲线、当前档高亮，「关」仅显示原始波形。
+      </p>
     </section>
 
     <section class="block">
       <h3 class="panel-title" style="cursor: pointer" @click="jsonOpen = !jsonOpen">
-        实时 JSON 预览 {{ jsonOpen ? '▾' : '▸' }}
+        <span>JSON PAYLOAD {{ jsonOpen ? '−' : '+' }}</span>
         <span v-if="store.dirty.value" class="dirty-tag">未保存</span>
       </h3>
       <pre v-if="jsonOpen" class="json-pre">{{ store.exportText.value || '（暂无内容）' }}</pre>
@@ -112,7 +129,7 @@ function onStrength(v: string): void {
 
     <section class="block">
       <h3 class="panel-title">
-        校验
+        <span>VALIDATION</span>
         <span v-if="errCount" class="badge b-err">{{ errCount }} 错误</span>
         <span v-if="warnCount" class="badge b-warn">{{ warnCount }} 警告</span>
         <span v-if="!errCount && !warnCount" class="badge b-ok">OK</span>
@@ -129,30 +146,41 @@ function onStrength(v: string): void {
 
 <style scoped>
 .panel-title {
-  margin: 0 0 8px;
-  font-size: 13px;
-  color: var(--color-text);
-  font-weight: 600;
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-border);
+  font: 600 10px/1 ui-monospace, monospace;
+  letter-spacing: 1.2px;
+  color: var(--color-cyan);
   display: flex;
   align-items: center;
   gap: 6px;
 }
+.panel-title span::before { content: '▰'; color: var(--color-accent); margin-right: 7px; }
+.panel-title i { margin-left: auto; color: var(--color-muted); font-size: 9px; font-style: normal; font-weight: 400; }
 .block {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
+  padding: 11px;
+  background: rgba(7,16,21,.24);
+  border: 1px solid rgba(42,59,69,.72);
 }
 .kv {
   display: grid;
   grid-template-columns: 52px 1fr;
   gap: 4px 8px;
   margin: 0;
-  font-size: 13px;
+  font-size: 12px;
 }
 .kv dt {
   color: var(--color-muted);
+  font: 10px/1.6 ui-monospace, monospace;
 }
 .kv dd {
   margin: 0;
   word-break: break-all;
+  color: #cddbdd;
+  text-align: right;
+  font-family: ui-monospace, monospace;
 }
 .strength-row {
   display: flex;
@@ -161,20 +189,32 @@ function onStrength(v: string): void {
   flex-wrap: wrap;
 }
 select {
-  padding: 3px 6px;
+  padding: 5px 24px 5px 8px;
+  color: var(--color-text);
+  background: #0d1b21;
   border: 1px solid var(--color-border);
-  border-radius: 4px;
+  border-radius: 2px;
   font: inherit;
 }
 .note {
   color: var(--color-muted);
   font-size: 12px;
 }
+.strength-desc {
+  color: var(--color-cyan);
+}
+.strength-foot {
+  margin: 6px 0 0;
+  color: var(--color-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
 .json-pre {
-  background: #0f172a;
-  color: #e2e8f0;
+  background: #071116;
+  color: #9fcfd0;
   padding: 10px;
-  border-radius: var(--radius);
+  border: 1px solid #243b44;
+  border-radius: 2px;
   font-size: 11px;
   line-height: 1.5;
   max-height: 240px;
@@ -182,8 +222,8 @@ select {
   white-space: pre;
 }
 .dirty-tag {
-  background: #fef3c7;
-  color: #b45309;
+  background: var(--color-accent-weak);
+  color: var(--color-accent-strong);
   font-size: 11px;
   padding: 0 6px;
   border-radius: 8px;
@@ -192,19 +232,20 @@ select {
   font-size: 11px;
   font-weight: 600;
   padding: 0 6px;
-  border-radius: 8px;
+  border-radius: 2px;
+  margin-left: auto;
 }
 .b-err {
-  background: #fee2e2;
-  color: #b91c1c;
+  background: rgba(239,108,108,.12);
+  color: var(--color-danger);
 }
 .b-warn {
-  background: #fef3c7;
-  color: #b45309;
+  background: rgba(240,188,103,.12);
+  color: var(--color-warn);
 }
 .b-ok {
-  background: #dcfce7;
-  color: #166534;
+  background: rgba(122,213,170,.12);
+  color: var(--color-ok);
 }
 .issues {
   list-style: none;
@@ -214,18 +255,18 @@ select {
 }
 .issues li {
   padding: 3px 0;
-  border-bottom: 1px dashed #eee;
+  border-bottom: 1px dashed var(--color-border);
 }
 .iloc {
   color: var(--color-muted);
 }
 .lv-error {
-  color: #b91c1c;
+  color: var(--color-danger);
 }
 .lv-warn {
-  color: #b45309;
+  color: var(--color-warn);
 }
 .lv-info {
-  color: #2563eb;
+  color: var(--color-cyan);
 }
 </style>
